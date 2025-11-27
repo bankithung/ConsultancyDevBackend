@@ -13,6 +13,42 @@ Django REST API backend for consultancy management system with student registrat
 - 🔔 Real-time Notifications (WebSocket)
 - 📊 Approval Workflow System
 
+## User Roles & Hierarchy
+
+The system has a hierarchical user structure:
+
+1. **DEV_ADMIN** (System Administrator)
+   - Highest level access
+   - Not tied to any company
+   - Full system permissions
+   - Created automatically during deployment
+
+2. **COMPANY_ADMIN** (Company Administrator)
+   - Manages a specific company
+   - Can create managers and employees
+   - Full access to company data
+
+3. **MANAGER** (Company Manager)
+   - Manages company operations
+   - Can approve/reject requests
+   - Limited administrative access
+
+4. **EMPLOYEE** (Company Employee)
+   - Basic operational access
+   - Creates enquiries, registrations
+   - Submits approval requests
+
+### Default DEV_ADMIN Credentials
+
+After deployment, a DEV_ADMIN account is automatically created:
+
+- **Username:** `dev_admin`
+- **Email:** `dev@consultancydev.com`
+- **Password:** `DevAdmin@2025`
+
+> [!WARNING]
+> **IMPORTANT:** Change the default password immediately after first login!
+
 ## Tech Stack
 
 - **Framework**: Django 5.2.8

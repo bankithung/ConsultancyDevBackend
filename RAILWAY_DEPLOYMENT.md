@@ -69,49 +69,43 @@ print(secrets.token_urlsafe(50))
 3. Monitor deployment in "Deployments" tab
 4. Check logs for any errors
 
-## Step 7: Run Migrations (First Time)
+## Step 7: Verify DEV_ADMIN Creation
 
-After first deployment:
+After first deployment, the build script automatically creates the DEV_ADMIN account:
 
-1. Go to your backend service
-2. Click "Settings" → "Deploy"
-3. Wait for deployment to complete
-4. Migrations should run automatically via `build.sh`
+1. **Check deployment logs:**
+   - Go to "Deployments" → Select latest deployment → "View Logs"
+   - Look for: `✓ Successfully created DEV_ADMIN account`
 
-If migrations didn't run, you can run them manually:
-
-1. Click on your service → "Settings" → "Deploy"
-2. Or use Railway CLI:
-   ```bash
-   railway run python manage.py migrate
+2. **Default credentials:**
+   ```
+   Username: dev_admin
+   Email: dev@consultancydev.com
+   Password: DevAdmin@2025
    ```
 
-## Step 8: Create Superuser
+3. **Test login:**
+   - Go to `https://your-app.railway.app/admin/`
+   - Login with the credentials above
+   - **IMPORTANT:** Change the password immediately!
 
-1. Install Railway CLI:
-   ```bash
-   npm install -g @railway/cli
-   ```
+> [!WARNING]
+> **Security Notice:** The default password is public in the repository. You MUST change it after first login to secure your system.
 
-2. Login to Railway:
-   ```bash
-   railway login
-   ```
+### Change DEV_ADMIN Password
 
-3. Link to your project:
-   ```bash
-   cd backend
-   railway link
-   ```
+**Option 1: Via Django Admin**
+1. Login to `https://your-app.railway.app/admin/`
+2. Go to "Users" → Find "dev_admin"
+3. Click "Change password"
+4. Set a strong new password
 
-4. Create superuser:
-   ```bash
-   railway run python manage.py createsuperuser
-   ```
+**Option 2: Via Railway CLI**
+```bash
+railway run python manage.py changepassword dev_admin
+```
 
-5. Follow prompts to create admin user
-
-## Step 9: Verify Deployment
+## Step 8: Verify Deployment
 
 1. **Get your backend URL:**
    - Go to your service → "Settings" → "Domains"
@@ -126,7 +120,7 @@ If migrations didn't run, you can run them manually:
    - Look for successful migration logs
    - Verify no errors
 
-## Step 10: Update Frontend
+## Step 9: Update Frontend
 
 Update your frontend to use the Railway backend URL:
 
